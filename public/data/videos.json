@@ -1,5 +1,80 @@
 [
   {
+    "_id": "lishaoxiao_20261201 16:59",
+    "id": "BV1cB1vzPEnm",
+    "bvid": "BV1cB1vzPEnm",
+    "title": "学会尊重老师",
+    "date": "2026-12-01 16:59",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.9,
+    "code_words": [
+      {
+        "term": "做个好人",
+        "quote": "做个好人，做个好人，星星之火也能温暖他人，做个好人，做个好人",
+        "resolved_market": "不涉及",
+        "note": "情绪安抚句，非市场判断，不计入多空"
+      }
+    ],
+    "sentiment_score": 50,
+    "sentiment_note": "原文未提及任何市场或多空表述，基准分50",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "李大霄以《学会尊重老师》为题，强调股票投资是终身学习过程，真正的投资者应放眼全球、胸怀世界、永远尊敬老师。他列举大量学生应尊敬老师的细节（坐第一排、帮老师擦黑板、倒水、维护课堂纪律等），并指出无数人嘲笑、围攻、谩骂、威胁恐吓他，毫无尊敬之意，因此学不到东西、不能进步、要交学费。结尾以“做个好人，星星之火也能温暖他人”作情绪安抚。全文未提及任何市场、指数、板块或投资操作建议。",
+    "tags": [
+      "尊重老师",
+      "终身学习",
+      "投资态度",
+      "做个好人",
+      "星星之火",
+      "情绪安抚",
+      "无市场指向"
+    ],
+    "structured": {
+      "core_views": [
+        "股票投资是一场终身学习的过程",
+        "真正的股票投资者应该放眼全球，胸怀世界，永远尊敬老师，永葆好奇之心，永葆求真之心",
+        "无数的人嘲笑李大霄，围攻谩骂，威胁恐吓，讥笑嘲讽，哪有一点尊敬之意呢，他怎么可能学得到东西呢",
+        "不尊敬老师怎么行呢，做个好人，做个好人，星星之火也能温暖他人"
+      ],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "通篇以反问句和排比句列举学生应尊敬老师的种种行为（坐第一排、帮老师擦黑板、倒水、维护课堂纪律等），并反问听众是否做到。随后以自身遭遇（被嘲笑、围攻、谩骂、威胁恐吓）作为反面例证，说明不尊敬老师就学不到东西。结尾用“做个好人，星星之火也能温暖他人”作情绪安抚。",
+      "hidden_meanings": [],
+      "logic_pieces": [
+        {
+          "title": "尊师与学习的关系",
+          "content": "股票投资是终身学习 → 真正的投资者应尊敬老师 → 列举尊敬老师的具体行为（坐第一排、帮老师擦黑板、倒水等）→ 反问听众是否做到 → 以自身被嘲笑围攻为反面例证 → 结论：不尊敬老师就学不到东西、不能进步、要交学费"
+        }
+      ],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": []
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：股票投资是终身学习过程，真正的投资者应放眼全球、胸怀世界、永远尊敬老师；列举大量尊敬老师的具体行为并反问听众是否做到；指出无数人嘲笑、围攻、谩骂、威胁恐吓他，毫无尊敬之意，因此学不到东西、不能进步、要交学费；结尾以“做个好人，星星之火也能温暖他人”作情绪安抚。(2) 原文未表态的部分：未提及任何市场（A股、美股、港股等）、指数、板块、估值、涨跌幅或操作建议；未提及任何投资方向或风险提示。(3) 本条适用的市场：无（unstated）。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "transcript_ref": "data/transcripts/BV1cB1vzPEnm.txt",
+    "transcript_chars": 1068,
+    "transcript_source": "bilibili-subtitle",
+    "transcript_saved_at": "2026-12-01T11:01:33.226Z"
+  },
+  {
     "_id": "lishaoxiao_20261201 17:32",
     "id": "BV1nF1vzFE5H",
     "bvid": "BV1nF1vzFE5H",
