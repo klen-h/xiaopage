@@ -167,21 +167,42 @@ function lexiconLabel(text) {
   return 'neutral';                 // 正反同现 / 都没有 ⇒ 不猜
 }
 
+/**
+ * 解析模型返回的标签数组 —— 兼容三种形态（实测都会出现）：
+ *   ① [{"i":0,"label":"negative"}, ...]   标准对象数组
+ *   ② ["negative","neutral", ...]         纯字符串数组（模型偷懒时）
+ *   ③ {"results":[...]} / {"items":[...]}  包了一层对象
+ * ⚠️ 2026-12-13 回测踩坑：旧代码直接 x.get('i')，遇到②整批抛
+ *    "'str' object has no attribute 'get'" ⇒ 26 批里 8 批作废。
+ *    无法识别的索引/标签一律留 neutral，不猜测。
+ */
+export function parseLabels(obj, n) {
+  const arr = Array.isArray(obj) ? obj
+            : (Array.isArray(obj?.results) ? obj.results
+              : Array.isArray(obj?.items) ? obj.items : []);
+  const labels = new Array(n).fill('neutral');
+  const VALID = ['positive', 'negative', 'neutral'];
+  arr.forEach((x, idx) => {
+    let i = idx, lab = '';
+    if (typeof x === 'string') {
+      lab = x.trim().toLowerCase();
+    } else if (x && typeof x === 'object') {
+      const raw = Number(x.i);
+      i = Number.isInteger(raw) ? raw : idx;
+      lab = String(x.label || '').trim().toLowerCase();
+    } else {
+      return;
+    }
+    if (i >= 0 && i < n && VALID.includes(lab)) labels[i] = lab;
+  });
+  return labels;
+}
+
 /** LLM 批量分类；失败/缺索引一律归 neutral（不猜测） */
 async function classifyBatch(comments) {
   const lines = comments.map((c, i) => `${i}. ${c}`).join('\n');
   const obj = await chatJSON(CLASSIFY_SYSTEM, lines, { maxTokens: 2048 });
-  const arr = Array.isArray(obj) ? obj : (obj?.results || obj?.items || []);
-  const labels = new Array(comments.length).fill('neutral');
-  for (const x of arr) {
-    const i = Number(x?.i);
-    const lab = String(x?.label || '').toLowerCase();
-    if (Number.isInteger(i) && i >= 0 && i < labels.length
-        && ['positive', 'negative', 'neutral'].includes(lab)) {
-      labels[i] = lab;
-    }
-  }
-  return labels;
+  return parseLabels(obj, comments.length);
 }
 
 async function classifyAll(comments) {
@@ -307,7 +328,10 @@ async function main() {
   await pushToScoring(payload);
 }
 
-main().catch((e) => {
-  console.error('[comments] 致命错误:', e);
-  process.exitCode = 1;
-});
+// ★ 只有直接 `node scripts/fetch-comments.js` 才跑；被 import（测试 parseLabels）时不动
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  main().catch((e) => {
+    console.error('[comments] 致命错误:', e);
+    process.exitCode = 1;
+  });
+}
