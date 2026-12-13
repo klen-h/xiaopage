@@ -1,0 +1,68 @@
+name: 李大霄评论区情绪
+
+# ★ 2026-12-13（用户："爬取李大霄的评论区，整合恶评率和好评率作为市场情绪的风向标"）
+# 独立于视频转录链路：评论是日频观察数据，不需要 30 分钟一轮。
+# 每天北京时间 21:00（UTC 13:00）跑一次 —— 盘后评论最活跃，且已避开开盘时段。
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: lidaxiao-comments
+  cancel-in-progress: false
+
+jobs:
+  fetch-comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 安装依赖
+        run: npm install
+
+      - name: 抓取评论 → LLM 三分类 → 推送聚合比例
+        env:
+          # ★ BILI_COOKIE 是硬前提：实测无 Cookie 时 reply/main 返回 -352 风控
+          BILI_COOKIE: ${{ secrets.BILI_COOKIE }}
+          BILI_UID: ${{ secrets.BILI_UID }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_FALLBACK_MODELS: ${{ secrets.LLM_FALLBACK_MODELS }}
+          # 复用视角卡的共享密钥与推送地址（脚本自动把 /lidaxiao/push
+          # 推导为 /lidaxiao/comments/push，不新增 secret）
+          SCORING_PUSH_URL: ${{ secrets.SCORING_PUSH_URL }}
+          SCORING_PUSH_TOKEN: ${{ secrets.SCORING_PUSH_TOKEN }}
+          COMMENT_MAX_VIDEOS: '3'
+          COMMENT_MAX_PAGES: '3'
+        run: node scripts/fetch-comments.js
+
+      - name: 提交聚合结果
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          # ⚠️ 只提交聚合文件 —— 它不含评论原文或任何用户身份字段
+          git add public/data/comment_sentiment.json
+          if ! git diff --staged --quiet; then
+            git commit -m "🌡️ 更新李大霄评论区情绪 $(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do
+              if git push origin HEAD:main; then echo "✅ push 成功（第 $i 次）"; break; fi
+              echo "⚠️ push 被拒（第 $i 次），rebase 后重试"
+              git pull --rebase --autostash origin main || git rebase --abort || true
+              sleep 3
+            done
+          else
+            echo "聚合结果无变化，跳过提交"
+          fi

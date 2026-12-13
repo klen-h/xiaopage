@@ -97,6 +97,38 @@ stock-scoring-v2 后端（事件驱动，不是等对方轮询）。要点：
 
 - 对方侧的接收/归一/卡片见其仓库 `backend/app/lidaxiao_views.py` 模块头（含"不进决策链"预登记声明）。
 
+## 李大霄评论区情绪风向标（2026-12-13）
+
+用户："爬取李大霄的评论区，整合恶评率和好评率作为市场情绪的风向标"。
+
+```bash
+node scripts/fetch-comments.js                 # 最近 3 条视频
+node scripts/fetch-comments.js --videos 5      # 最近 5 条
+node scripts/fetch-comments.js --dry-run       # 只写本地、不推送
+```
+
+定时：`.github/workflows/comment-sentiment.yml`，每天北京时间 21:00（UTC 13:00）。
+
+### 前提条件
+
+| 变量 | 说明 |
+| --- | --- |
+| `BILI_COOKIE` | **必需**。实测无 Cookie 时 `x/v2/reply/main` 返回 `-352` 风控；带上后同一请求 code=0、正常返回 20 条评论。与视频转录链路共用同一个 Secret。 |
+| `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` | 情感三分类。不配则降级为词表口径（识别不了反话），输出里标 `model=lexicon-fallback`，前端会 explicit 提示。 |
+| `SCORING_PUSH_URL` / `SCORING_PUSH_TOKEN` | 复用视角卡的 Secret。脚本自动把 `.../lidaxiao/push` 推导为 `.../lidaxiao/comments/push`，**不新增 Secret**。 |
+
+### 口径与红线
+
+- 链路：`videos.json` 取最近 N 条合法 bvid → `x/web-interface/view` 拿 aid →
+  `x/v2/reply/main` 翻页（默认 3 页 × 20 条）→ LLM 三分类（好评/恶评/中性）→ 聚合比例。
+- **只存聚合计数**：本地 `public/data/comment_sentiment.json` 与上游表都不含评论原文、
+  用户名、UID、rpid、时间。文本只在内存里过一遍 LLM，用完即弃。
+- 为什么不用关键词词典：李大霄评论区反讽密度极高（"神预测""又对了"常是嘲讽），
+  词典会把反话判成好评，方向正好反过来。
+- 抓取强度：每次最多 3 条视频 × 3 页，页间 sleep 1.5s，视频间 3s。
+- ❗恶评率高 ≠ 看空信号。该指标**未做预登记回测**，前端只写"情绪偏冷/偏暖"，
+  不给买卖建议、不进决策链（与李大霄视角卡同级）。
+
 ## LLM 配置与故障排查
 
 统一由 `scripts/utils/llm.js` 负责调用（OpenAI 兼容接口），相关环境变量：
