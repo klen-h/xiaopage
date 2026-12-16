@@ -5,7 +5,7 @@
       "bvid": "BV1MiCQzQEsd",
       "video_title": "2026年最悲观的时期或已过去",
       "video_date": "2026-12-14 09:20",
-      "reply_total": 1731,
+      "reply_total": 1850,
       "sampled": 59,
       "positive": 0,
       "negative": 0,
@@ -14,7 +14,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-15T10:35:33.905Z"
+      "fetched_at": "2026-12-16T06:21:14.527Z"
     },
     {
       "bvid": "BV1Tr1CzPEsZ",
@@ -29,7 +29,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-15T10:35:54.264Z"
+      "fetched_at": "2026-12-16T06:21:53.601Z"
     },
     {
       "bvid": "BV1mz1CzeEt6",
@@ -44,7 +44,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-15T10:36:14.900Z"
+      "fetched_at": "2026-12-16T06:22:13.815Z"
     }
   ]
 }
