@@ -15,13 +15,19 @@ def main():
     
     audio_path = sys.argv[1]
     model_size = sys.argv[2] if len(sys.argv) > 2 else "base"
-    
+
+    # ★ 支持本地模型目录（离线环境）：优先用 WHISPER_MODEL_PATH 环境变量。
+    #   faster-whisper 传目录路径时直接读本地文件，不再访问 HuggingFace。
+    model_ref = os.environ.get('WHISPER_MODEL_PATH') or model_size
+    local_only = bool(os.environ.get('WHISPER_MODEL_PATH'))
+
     # CPU + int8 量化
     model = WhisperModel(
-        model_size, 
-        device="cpu", 
+        model_ref,
+        device="cpu",
         compute_type="int8",
-        download_root=os.path.expanduser('~/.cache/huggingface/hub')
+        download_root=os.path.expanduser('~/.cache/huggingface/hub'),
+        local_files_only=local_only
     )
     
     segments, info = model.transcribe(

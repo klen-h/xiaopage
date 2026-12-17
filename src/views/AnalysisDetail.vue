@@ -14,6 +14,7 @@ import {
   BarChart3,
   Calendar,
   ChevronRight,
+  PlayCircle,
   ShieldAlert,
   Target,
   Quote,
@@ -210,6 +211,16 @@ const closePreview = () => {
               </span>
             </div>
             <h1 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">{{ analysisData.title }}</h1>
+            <a
+              v-if="analysisData.source_url"
+              :href="analysisData.source_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 mb-4 px-3 py-1.5 rounded-lg bg-black text-white text-xs lg:text-sm font-bold hover:bg-gray-800 transition-colors"
+            >
+              <PlayCircle class="w-4 h-4" />
+              {{ analysisData.platform === 'douyin' ? '观看抖音原视频' : '观看原视频' }}
+            </a>
             <div class="flex items-start space-x-2 mb-4 bg-primary-50 px-4 py-3 rounded-xl border border-primary-100 w-full lg:w-fit">
               <Zap class="w-4 h-4 text-primary-600 flex-shrink-0" />
               <div class="flex-1">

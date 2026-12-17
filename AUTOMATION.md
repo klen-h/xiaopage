@@ -42,6 +42,53 @@ node scripts/analyze-video.js "https://www.bilibili.com/video/BV1xxxxxx"
 
 可用 `node scripts/analyze-video.js --list-targets` 查看当前生效的 UP 主清单。
 
+### 抖音源（李大霄，2026-12-17 接入）
+
+李大霄已主要在抖音更新，B站近期多是无内容的 7~29 秒占位视频。抖音作为**并行链路**，
+与 B站共用 `videos.json` / `views-lite.json` / 同一套解读提示词，但**独立运行**：
+
+```bash
+# 首次：装 Playwright（浏览器用项目根的 chrome-win64/chrome.exe，无需 playwright install）
+npm i -D playwright
+
+# Cookie 放 temp/douyin_cookie.txt（已 gitignore），整段从浏览器复制，不要提交
+node scripts/douyin-analyze.js --cookie-file temp/douyin_cookie.txt --count 5
+# 先验证不写库：加 --dry-run；补历史旧片：加 --all（默认只处理 7 天内）
+```
+
+流程：主页抓作品列表 → 按发布时间/已处理去重/失败冷却过滤 → 抓详情 → 抖音自带文本优先，
+否则下载最低码率 mp4 + faster-whisper 转录 → LLM 结构化解读 → 写 `videos.json` + 重建
+`views-lite.json` → 企微/工作台推送（fail-soft）。
+
+要点：
+
+- **去重 key 是 aweme_id**（纯数字），写进 `id`/`bvid`；新增 `platform: 'douyin'` 与
+  `source_url` 字段，详情页会显示「观看抖音原视频」按钮。下游 stock-scoring 若按 bvid
+  拼 B站链接需自行适配 `platform`。
+- 转录存 `public/data/transcripts/dy_<aweme_id>.txt`（`dy_` 前缀避免与 BV 号冲突）。
+- `aweme_type=163`（图文/占位音频）无实质语音，自动跳过并记入 `douyin_failures.json`，不重试。
+- 连续失败 ≥3 次进冷却（24h→48h…封顶 7 天），成功即清空。
+- 环境变量：`DOUYIN_COOKIE` / `DOUYIN_SEC_UID` / `DOUYIN_MAX_AGE_HOURS`（默认 168）
+  / `DOUYIN_MAX_PER_RUN`（默认 2）/ `DOUYIN_WHISPER_MODEL`（离线可传本地目录如 `temp/whisper-base`）。
+- 离线环境下载 Whisper 模型：`hf download Systran/faster-whisper-base --local-dir temp/whisper-base`
+  （HuggingFace 直连不通时设 `HF_ENDPOINT=https://hf-mirror.com`）。`faster-whisper` 需
+  `av 12~13`（av 19 会因 `metadata_errors` 参数不兼容而报错）。
+
+**定时（GitHub Actions）**：`.github/workflows/check-douyin.yml`，每小时整点（UTC）跑，
+与 B站共用 `concurrency: check-bilibili` 串行（两者都写 `videos.json`，不能并发）。
+需在仓库 Secrets 配置：
+
+| Secret | 说明 |
+| --- | --- |
+| `DOUYIN_COOKIE` | **必需**。从浏览器复制的整段抖音 Cookie（失效后 job 会变红，重新导出更新即可） |
+| `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` / `LLM_FALLBACK_MODELS` | 复用 B站链路的同名 Secret |
+| `WECHAT_WEBHOOK` | 可选，企微推送 |
+| `SCORING_PUSH_URL` / `SCORING_PUSH_TOKEN` | 可选，工作台视角卡回调 |
+
+Actions 上会自动 `npx playwright install --with-deps chromium`，脚本发现没有本地
+`chrome-win64/chrome.exe` 时改用 Playwright 自带 Chromium。若抖音对无头 Chromium 风控，
+可改用持久化真实浏览器 profile（本地调试先验证）。手动触发可选 `dry_run=1` / `all_history=1`。
+
 备用 UID（想加时把 UID 追加到 `EXTRA_UPS` 即可，脚本里已配好显示名）：
 
 | UP 主 | UID |

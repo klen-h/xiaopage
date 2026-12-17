@@ -36,6 +36,10 @@ temp_test_audio/
 *.m4a
 *.wav
 
+# 本地下载的 Chrome（Playwright 用；Actions 上用自带 Chromium，不入库）
+chrome-win64/
+chrome-win64.zip
+
 # CloudBase
 .cloudbaserc.json
 

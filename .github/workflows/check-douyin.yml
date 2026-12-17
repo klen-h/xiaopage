@@ -1,0 +1,144 @@
+name: 检查抖音新视频
+
+# ★ 2026-12-17：李大霄已主要在抖音更新，B站多是无内容占位视频。
+#   抖音作为并行链路，与 B站共用 videos.json / views-lite.json。
+#
+# 定时：每小时整点（UTC），即北京时间每小时 08:00。抖音更新频率低于 B站，
+#   30 分钟一轮意义不大且更易撞风控；要临时补历史用 workflow_dispatch + --all。
+#
+# ★★ concurrency 必须与 check-bilibili.yml **同组**（group: check-bilibili）：
+#    两个 workflow 都会写 videos.json / views-lite.json，若并发跑会互相覆盖 + push 冲突。
+#    同组 + cancel-in-progress:false ⇒ 串行排队，后一个等前一个跑完。
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      all_history:
+        description: '不过滤 7 天新鲜度，补历史旧片（谨慎，会转录很多条）'
+        required: false
+        default: '0'
+        type: choice
+        options:
+          - '0'
+          - '1'
+      dry_run:
+        description: '1=只分析不写库不推送（验证用）'
+        required: false
+        default: '0'
+        type: choice
+        options:
+          - '0'
+          - '1'
+
+concurrency:
+  group: check-bilibili
+  cancel-in-progress: false
+
+jobs:
+  check-douyin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装 Node 依赖
+        run: npm install
+
+      - name: 安装 Playwright 与 Chromium
+        # Actions 上没有本地 chrome-win64，脚本会自动回退到 Playwright 自带 Chromium。
+        # --with-deps 装系统库（libnss3 等），否则浏览器起不来。
+        run: |
+          npx playwright install --with-deps chromium
+
+      - name: 安装 faster-whisper
+        # ★ av 必须 12~13：av 19 的 av.open() 去掉了 metadata_errors 参数，
+        #   faster-whisper 1.2.1 会报 TypeError（本地已踩过）。
+        run: python -m pip install "faster-whisper" "av>=12,<14"
+
+      - name: 缓存 Whisper 模型
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/ctranslate2
+          key: whisper-model-base-${{ runner.os }}
+          restore-keys: |
+            whisper-model-base-
+
+      - name: LLM 连通性诊断
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_FALLBACK_MODELS: ${{ secrets.LLM_FALLBACK_MODELS }}
+        run: node scripts/check-llm.js
+
+      - name: 检查抖音新视频并解读
+        env:
+          # ★ 整段 Cookie 从 Secret 注入环境变量；脚本不落盘、不打印。
+          #   失效时脚本抛错让 job 变红（抓到 0 条也算失败），避免静默断流。
+          DOUYIN_COOKIE: ${{ secrets.DOUYIN_COOKIE }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_FALLBACK_MODELS: ${{ secrets.LLM_FALLBACK_MODELS }}
+          WECHAT_WEBHOOK: ${{ secrets.WECHAT_WEBHOOK }}
+          SCORING_PUSH_URL: ${{ secrets.SCORING_PUSH_URL }}
+          SCORING_PUSH_TOKEN: ${{ secrets.SCORING_PUSH_TOKEN }}
+          # 默认 base；离线/本地调试可传本地目录，Actions 上用模型名即可
+          DOUYIN_WHISPER_MODEL: base
+          DOUYIN_MAX_PER_RUN: '2'
+        run: |
+          ALL="${{ github.event.inputs.all_history || '0' }}"
+          DRY="${{ github.event.inputs.dry_run || '0' }}"
+          FLAGS=""
+          if [ "$ALL" = "1" ]; then FLAGS="$FLAGS --all"; fi
+          if [ "$DRY" = "1" ]; then FLAGS="$FLAGS --dry-run"; fi
+          echo "flags=$FLAGS"
+          node scripts/douyin-analyze.js --count 15 $FLAGS
+
+      - name: 提交更新
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add public/data/
+          if ! git diff --staged --quiet; then
+            git commit -m "🎵 更新抖音视频分析 $(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M')"
+            # push 冲突兜底：同组串行仍可能与本地 push 撞，rebase 后重试 3 次。
+            pushed=0
+            for i in 1 2 3; do
+              if git push origin HEAD:main; then
+                echo "✅ push 成功（第 $i 次）"
+                pushed=1
+                break
+              fi
+              echo "⚠️ push 被拒（第 $i 次），rebase 后重试"
+              if ! git pull --rebase --autostash origin main; then
+                git rebase --abort || true
+                git pull --no-rebase --no-edit -X ours origin main || true
+              fi
+              sleep 3
+            done
+            if [ "$pushed" = "0" ]; then
+              echo "::error::push 连续 3 次失败，本次抖音分析结果未能提交"
+              exit 1
+            fi
+          else
+            echo "没有新数据，跳过提交"
+          fi

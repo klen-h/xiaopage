@@ -1,5 +1,63 @@
 [
   {
+    "_id": "lishaoxiao_20261217 20:09",
+    "id": "7720243852078060746",
+    "bvid": "7720243852078060746",
+    "title": "在投资中培养耐心",
+    "date": "2026-12-17 20:09",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.15,
+    "code_words": [],
+    "sentiment_score": 50,
+    "sentiment_note": "转录稿为乱码/不可读字符，无法识别任何市场指向与多空表述，按规则未表态一律填 50。",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "转录稿内容为乱码字符，无法辨识有效语句，未出现任何市场名称、指数、数据或操作建议，故全部字段按原文未提及处理。",
+    "tags": [
+      "乱码转录",
+      "无法辨识",
+      "未表态"
+    ],
+    "structured": {
+      "core_views": [],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "转录文本为不可读乱码，无可观察的论证结构。",
+      "hidden_meanings": [],
+      "logic_pieces": [],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": [
+          "转录稿为乱码，无法核实任何内容"
+        ]
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：转录稿为乱码，无法辨识任何有效表述。(2) 原文未表态的部分：市场指向、方向、数据、操作建议均无法识别。(3) 本条适用的市场：unstated。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "platform": "douyin",
+    "source_url": "https://www.douyin.com/video/7720243852078060746",
+    "transcript_ref": "data/transcripts/dy_7720243852078060746.txt",
+    "transcript_chars": 1919,
+    "transcript_source": "whisper-zh",
+    "transcript_saved_at": "2026-12-17T14:07:31.555Z"
+  },
+  {
     "_id": "lishaoxiao_20261214 09:20",
     "id": "BV1MiCQzQEsd",
     "bvid": "BV1MiCQzQEsd",

@@ -30,6 +30,9 @@ export interface AnalysisItem {
   transcript_chars?: number;
   transcript_source?: string;
   transcript_saved_at?: string;
+  // 来源平台与原视频链接（抖音条目有；B站条目缺省）
+  platform?: 'douyin' | 'bilibili';
+  source_url?: string;
   direction?: '看多' | '看空' | '中性' | '未表态';
   direction_quote?: string[];
   confidence?: number;
