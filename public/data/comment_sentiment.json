@@ -5,7 +5,7 @@
       "bvid": "BV1MiCQzQEsd",
       "video_title": "2026年最悲观的时期或已过去",
       "video_date": "2026-12-14 09:20",
-      "reply_total": 1998,
+      "reply_total": 2003,
       "sampled": 59,
       "positive": 0,
       "negative": 0,
@@ -14,7 +14,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-17T18:13:54.245Z"
+      "fetched_at": "2026-12-18T17:59:41.273Z"
     },
     {
       "bvid": "BV1Tr1CzPEsZ",
@@ -29,22 +29,22 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-17T18:14:21.652Z"
+      "fetched_at": "2026-12-18T18:00:51.644Z"
     },
     {
       "bvid": "BV1mz1CzeEt6",
       "video_title": "缅怀巴菲特先生",
       "video_date": "2026-12-02 15:46",
-      "reply_total": 859,
-      "sampled": 60,
+      "reply_total": 860,
+      "sampled": 59,
       "positive": 0,
       "negative": 0,
-      "neutral": 60,
+      "neutral": 59,
       "positive_pct": 0,
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-17T18:14:57.269Z"
+      "fetched_at": "2026-12-18T18:01:11.490Z"
     }
   ]
 }
