@@ -1,5 +1,73 @@
 [
   {
+    "_id": "lishaoxiao_20261220 17:27",
+    "id": "BV1CBUWz5EXp",
+    "bvid": "BV1CBUWz5EXp",
+    "title": "原文未提及",
+    "date": "2026-12-20 17:27",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.9,
+    "code_words": [
+      {
+        "term": "做个好人",
+        "quote": "做个好人，做个好人，星星之火也能温暖他人",
+        "resolved_market": "不涉及",
+        "note": "情绪安抚句，非市场判断"
+      },
+      {
+        "term": "星星之火也能温暖",
+        "quote": "星星之火也能温暖他人",
+        "resolved_market": "不涉及",
+        "note": "情绪安抚句，非市场判断"
+      }
+    ],
+    "sentiment_score": 50,
+    "sentiment_note": "原文未提及任何市场或行情，无多空表述，按规则计为50。",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "视频内容为李大霄与粉丝互动，粉丝表示家中两代人观看其股票讲解，李大霄回应称还见过三代人。无任何市场分析、观点或操作建议。",
+    "tags": [
+      "粉丝互动",
+      "两代人",
+      "三代人",
+      "情绪安抚"
+    ],
+    "structured": {
+      "core_views": [],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "以歌曲《做个好人》作为背景，歌词包含'做个好人''星星之火也能温暖他人'等情绪安抚内容，随后与粉丝进行互动寒暄。",
+      "hidden_meanings": [],
+      "logic_pieces": [],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": []
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：视频中李大霄播放歌曲《做个好人》，并与粉丝互动，粉丝表示家中两代人都看他的股票讲解，他回应称还见过三代人。(2) 原文未表态的部分：未提及任何市场、行情、板块或操作建议。(3) 本条适用的市场：无明确市场指向，判定为unstated。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "transcript_ref": "data/transcripts/BV1CBUWz5EXp.txt",
+    "transcript_chars": 443,
+    "transcript_source": "bilibili-subtitle",
+    "transcript_saved_at": "2026-12-20T09:31:11.795Z"
+  },
+  {
     "_id": "lishaoxiao_20261217 19:40",
     "id": "7720236397168613514",
     "bvid": "7720236397168613514",
