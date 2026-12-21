@@ -1,5 +1,58 @@
 [
   {
+    "_id": "lishaoxiao_20261221 10:12",
+    "id": "BV1yBUZzGENn",
+    "bvid": "BV1yBUZzGENn",
+    "title": "。。。……",
+    "date": "2026-12-21 10:12",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.1,
+    "code_words": [],
+    "sentiment_score": 50,
+    "sentiment_note": "原文为歌词，无任何市场表述或观点，未表态，基准分50。",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "该视频内容为歌词，未提及任何市场、观点或数据。",
+    "tags": [
+      "歌词",
+      "无市场内容"
+    ],
+    "structured": {
+      "core_views": [],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "原文为歌词，无论证结构。",
+      "hidden_meanings": [],
+      "logic_pieces": [],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": []
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：无，内容为歌词。(2) 原文未表态的部分：市场方向、观点、操作建议均未提及。(3) 本条适用的市场：未表态。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "transcript_ref": "data/transcripts/BV1yBUZzGENn.txt",
+    "transcript_chars": 24,
+    "transcript_source": "bilibili-subtitle",
+    "transcript_saved_at": "2026-12-21T02:47:46.196Z"
+  },
+  {
     "_id": "lishaoxiao_20261221 09:25",
     "id": "BV1woURzYExo",
     "bvid": "BV1woURzYExo",
