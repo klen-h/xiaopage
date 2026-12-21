@@ -1,5 +1,58 @@
 [
   {
+    "_id": "lishaoxiao_20261221 10:07",
+    "id": "BV1yiUZzCEhn",
+    "bvid": "BV1yiUZzCEhn",
+    "title": "。。。……",
+    "date": "2026-12-21 10:07",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.1,
+    "code_words": [],
+    "sentiment_score": 50,
+    "sentiment_note": "原文为歌曲片段，无任何市场表述或观点，按规则未表态计 50 分。",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "该视频语音转录稿仅包含一段歌词（“红红的太阳升起来啦，照得那心里暖洋洋哎，我和太阳无一”），未提及任何市场、指数、资产或投资观点。",
+    "tags": [
+      "歌词",
+      "无市场内容"
+    ],
+    "structured": {
+      "core_views": [],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "原文为歌曲片段，无论证结构。",
+      "hidden_meanings": [],
+      "logic_pieces": [],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": []
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：仅演唱了一段歌词，未提及任何市场或投资观点。(2) 原文未表态的部分：市场方向、操作建议、风险提示等均未提及。(3) 本条适用的市场：无法判定，记为 unstated。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "transcript_ref": "data/transcripts/BV1yiUZzCEhn.txt",
+    "transcript_chars": 38,
+    "transcript_source": "bilibili-subtitle",
+    "transcript_saved_at": "2026-12-21T03:01:26.043Z"
+  },
+  {
     "_id": "lishaoxiao_20261221 10:12",
     "id": "BV1yBUZzGENn",
     "bvid": "BV1yBUZzGENn",
