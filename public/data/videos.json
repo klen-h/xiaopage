@@ -1,5 +1,61 @@
 [
   {
+    "_id": "lishaoxiao_20261222 09:47",
+    "id": "BV1FJSKztEZV",
+    "bvid": "BV1FJSKztEZV",
+    "title": "。。。……",
+    "date": "2026-12-22 09:47",
+    "market": "unstated",
+    "market_literal": "unstated",
+    "market_evidence": [],
+    "disclaimer_stacking": 0,
+    "direction": "未表态",
+    "direction_quote": [],
+    "confidence": 0.2,
+    "code_words": [],
+    "sentiment_score": 50,
+    "sentiment_note": "原文仅含歌词片段，无任何市场表述或观点，无法计分，按规则取基准分 50。",
+    "sentiment_by_market": {},
+    "disclaimer_level": 1,
+    "disclaimer_note": "原文未提及",
+    "summary": "本条视频语音转录稿仅包含歌词片段『也许很普通，至少可以脚踏实地做个』，无任何市场、指数、资产或观点表述，无法判定市场指向或情绪方向。",
+    "tags": [
+      "歌词",
+      "无市场内容",
+      "未表态"
+    ],
+    "structured": {
+      "core_views": [],
+      "sectors": [],
+      "advice_literal": "原文未提及",
+      "advice_inference": null,
+      "operation_advice": "原文未提及",
+      "risk_tips": []
+    },
+    "deep_analysis": {
+      "strategy": "原文仅含歌词片段，无论证结构可描述。",
+      "hidden_meanings": [],
+      "logic_pieces": [],
+      "data_analysis": {
+        "points": [],
+        "subtext": "原文未提及",
+        "caveats": [
+          "原文仅含歌词片段，无市场数据，无法核实。"
+        ]
+      },
+      "signals": [],
+      "final_conclusion": "(1) 他明说了什么：原文仅含歌词片段『也许很普通，至少可以脚踏实地做个』，无任何市场观点或数据。(2) 原文未表态的部分：市场方向、情绪、操作建议、风险提示均未提及。(3) 本条适用的市场：无法判定，market 为 unstated。"
+    },
+    "hit_status": "pending",
+    "logic_factors": [],
+    "schema_version": "2026-11-07.1+2026-11-07",
+    "llm_model": "sensenova-6.8-flash-lite",
+    "transcript_ref": "data/transcripts/BV1FJSKztEZV.txt",
+    "transcript_chars": 24,
+    "transcript_source": "bilibili-subtitle",
+    "transcript_saved_at": "2026-12-22T02:01:13.433Z"
+  },
+  {
     "_id": "lishaoxiao_20261221 11:24",
     "id": "BV1U8UZzmE5f",
     "bvid": "BV1U8UZzmE5f",
