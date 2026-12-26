@@ -5,7 +5,7 @@
       "bvid": "BV1FJSKztEZV",
       "video_title": "。。。……",
       "video_date": "2026-12-22 09:47",
-      "reply_total": 1675,
+      "reply_total": 1680,
       "sampled": 57,
       "positive": 0,
       "negative": 0,
@@ -14,13 +14,13 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-25T19:12:55.259Z"
+      "fetched_at": "2026-12-26T17:55:59.414Z"
     },
     {
       "bvid": "BV1U8UZzmE5f",
       "video_title": "。。。……",
       "video_date": "2026-12-21 11:24",
-      "reply_total": 957,
+      "reply_total": 968,
       "sampled": 59,
       "positive": 0,
       "negative": 0,
@@ -29,13 +29,13 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-25T19:13:54.184Z"
+      "fetched_at": "2026-12-26T17:56:27.041Z"
     },
     {
       "bvid": "BV1yBUZzGENn",
       "video_title": "。。。……",
       "video_date": "2026-12-21 10:12",
-      "reply_total": 710,
+      "reply_total": 715,
       "sampled": 57,
       "positive": 0,
       "negative": 0,
@@ -44,7 +44,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-25T19:14:21.687Z"
+      "fetched_at": "2026-12-26T17:56:46.327Z"
     }
   ]
 }
