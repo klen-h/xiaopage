@@ -5,7 +5,7 @@
       "bvid": "BV1Rv2HzDEP8",
       "video_title": "基本面或比投资者情绪要好一些",
       "video_date": "2026-12-28 08:22",
-      "reply_total": 1115,
+      "reply_total": 1309,
       "sampled": 60,
       "positive": 0,
       "negative": 0,
@@ -14,13 +14,13 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-28T23:12:28.676Z"
+      "fetched_at": "2026-12-29T20:38:36.314Z"
     },
     {
       "bvid": "BV1A72HzPE8u",
       "video_title": "加力发挥“国家队”稳市作用",
       "video_date": "2026-12-28 08:07",
-      "reply_total": 342,
+      "reply_total": 362,
       "sampled": 60,
       "positive": 0,
       "negative": 0,
@@ -29,13 +29,13 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-28T23:12:48.702Z"
+      "fetched_at": "2026-12-29T20:38:56.406Z"
     },
     {
       "bvid": "BV1AL2HzvERk",
       "video_title": "进一步完善资本市场稳市机制",
       "video_date": "2026-12-28 07:55",
-      "reply_total": 208,
+      "reply_total": 216,
       "sampled": 60,
       "positive": 0,
       "negative": 0,
@@ -44,7 +44,7 @@
       "negative_pct": 0,
       "neutral_pct": 100,
       "model": "glm-5.3",
-      "fetched_at": "2026-12-28T23:13:07.361Z"
+      "fetched_at": "2026-12-29T20:39:14.951Z"
     }
   ]
 }
